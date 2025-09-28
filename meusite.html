@@ -1,0 +1,439 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegância e Aconchego - Moda Elegante e Decoração Clássica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Reset e Configurações Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #3C3C3C;
+            background-color: #F8F8F8; /* Branco gelo */
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #556B2F; /* Verde oliva */
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #FFFFFF;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #556B2F;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s;
+            color: #3C3C3C;
+        }
+        .nav-links a:hover {
+            color: #556B2F;
+        }
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: #556B2F;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7)), url('https://images.unsplash.com/photo-1490481651871-ab68de25d5d6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #3C3C3C;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Seções Principais */
+        .section {
+            padding: 4rem 0;
+        }
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            color: #6B6B6B;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .card {
+            background: #FFFFFF;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #E8E8E8;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(85, 107, 47, 0.15);
+        }
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #556B2F;
+        }
+        .card p {
+            color: #6B6B6B;
+            margin-bottom: 1rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #556B2F;
+            color: #FFFFFF;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 500;
+            margin-top: 1rem;
+            transition: background 0.3s;
+            font-size: 0.9rem;
+        }
+        .btn:hover {
+            background: #475A27;
+        }
+        .btn-shein { 
+            background: #FF6B6B; 
+            margin-right: 0.5rem;
+        }
+        .btn-shein:hover { 
+            background: #FF5252; 
+        }
+        .btn-shopee { 
+            background: #FFCB74; 
+        }
+        .btn-shopee:hover { 
+            background: #FFB74D; 
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Blog Section */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .blog-card {
+            background: #FFFFFF;
+            border: 1px solid #E8E8E8;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .blog-card:hover {
+            transform: translateY(-3px);
+        }
+        .blog-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .blog-card-content {
+            padding: 1.5rem;
+        }
+        .blog-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .blog-card p {
+            font-size: 0.9rem;
+            color: #6B6B6B;
+            margin-bottom: 1rem;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: #556B2F;
+            color: #FFFFFF;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        .newsletter h2 {
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+        }
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+        }
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            font-family: 'Inter', sans-serif;
+        }
+        .newsletter-form button {
+            background: #3C3C3C;
+            color: #FFFFFF;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .newsletter-form button:hover {
+            background: #2B2B2B;
+        }
+
+        /* Footer */
+        footer {
+            background: #FFFFFF;
+            padding: 3rem 0 1.5rem;
+            color: #3C3C3C;
+            border-top: 1px solid #E8E8E8;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #556B2F;
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-column ul li a {
+            transition: color 0.3s;
+        }
+        .footer-column ul li a:hover {
+            color: #556B2F;
+        }
+        .social-icons {
+            margin: 1rem 0;
+        }
+        .social-icons a {
+            font-size: 1.2rem;
+            margin-right: 1rem;
+            color: #556B2F;
+            transition: color 0.3s;
+        }
+        .social-icons a:hover {
+            color: #475A27;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #E8E8E8;
+            color: #6B6B6B;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #FFFFFF;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .mobile-menu {
+                display: flex;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .grid, .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+            .newsletter-form input {
+                border-radius: 5px;
+                margin-bottom: 0.5rem;
+            }
+            .newsletter-form button {
+                border-radius: 5px;
+                padding: 0.8rem;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Elegância e Aconchego</div>
+            <ul class="nav-links">
+                <li><a href="#moda">Moda Feminina</a></li>
+                <li><a href="#casa">Casa & Decoração</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#newsletter">Newsletter</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content container">
+            <h1>Elegância e Aconchego</h1>
+            <p>Descubra moda feminina sofisticada e decoração clássica com inspiração na natureza. Conteúdo afiliado Shein e Shopee para um estilo de vida elegante.</p>
+        </div>
+    </section>
+
+    <section id="moda" class="section">
+        <div class="container">
+            <h2>Moda Feminina Elegante</h2>
+            <p class="section-subtitle">Peças sofisticadas, clássicas e discretas para mulheres que valorizam a elegância atemporal e o estilo modesto.</p>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d5d6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Vestido Midi Elegante em Verde Oliva">
+                    <h3>Vestidos Midi</h3>
+                    <p>Peças fluidas e elegantes com comprimento modesto para ocasiões especiais.</p>
+                    <div class="btn-container">
+                        <a href="https://shein.com" class="btn btn-shein" target="_blank">Shein</a>
+                        <a href="https://shopee.com.br" class="btn btn-shopee" target="_blank">Shopee</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Blazer Clássico em Cor Creme">
+                    <h3>Blazers</h3>
+                    <p>Clássicos e versáteis para um look profissional e refinado.</p>
+                    <div class="btn-container">
+                        <a href="https://shein.com" class="btn btn-shein" target="_blank">Shein</a>
+                        <a href="https://shopee.com.br" class="btn btn-shopee" target="_blank">Shopee</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Camisa Sofisticada com Detalhes em Verde Oliva">
+                    <h3>Camisas</h3>
+                    <p>Modelos clean e refinados com cortes modestos para o dia a dia.</p>
+                    <div class="btn-container">
+                        <a href="https://shein.com" class="btn btn-shein" target="_blank">Shein</a>
+                        <a href="https://shopee.com.br" class="btn btn-shopee" target="_blank">Shopee</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Saia Midi Fluida em Tons Neutros">
+                    <h3>Saias</h3>
+                    <p>Opções midi e plissadas com toque clássico e elegante.</p>
+                    <div class="btn-container">
+                        <a href="https://shein.com" class="btn btn-shein" target="_blank">Shein</a>
+                        <a href="https://shopee.com.br" class="btn btn-shopee" target="_blank">Shopee</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Bolsa Elegante em Couro Verde Oliva">
+                    <h3>Bolsas e Acessórios</h3>
+                    <p>Complementos discretos e sofisticados para finalizar o visual.</p>
+                    <div class="btn-container">
+                        <a href="https://shein.com" class="btn btn-shein" target="_blank">Shein</a>
+                        <a href="https://shopee.com.br" class="btn btn-shopee" target="_blank">Shopee</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="casa" class="section" style="background-color: #F0F0F0;">
+        <div class="container">
+            <h2>Casa & Decoração</h2>
+            <p class="section-subtitle">Estilo farmhouse, cottagecore e clássico: crie um lar acolhedor com toques de natureza e elegância discreta.</p>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w
